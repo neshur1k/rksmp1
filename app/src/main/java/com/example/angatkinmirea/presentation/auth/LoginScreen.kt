@@ -21,53 +21,44 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun LoginScreen(
+    viewModel: AuthViewModel = remember { AuthViewModel() },
     onLoginSuccess: () -> Unit,
     onGoToRegister: () -> Unit
 ) {
 
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    val state = viewModel.state.value
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.Center
     ) {
 
-        Text("Login", style = MaterialTheme.typography.headlineMedium)
-
-        Spacer(modifier = Modifier.height(16.dp))
+        Text("Login")
 
         OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
+            value = state.email,
+            onValueChange = viewModel::onEmailChange,
             label = { Text("Email") }
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
-
         OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
+            value = state.password,
+            onValueChange = viewModel::onPasswordChange,
             label = { Text("Password") }
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        state.error?.let {
+            Text(it)
+        }
 
-        Button(
-            onClick = {
-                // Мок-авторизация
-                if (email.isNotEmpty() && password.isNotEmpty()) {
-                    onLoginSuccess()
-                }
-            }
-        ) {
+        Button(onClick = {
+            viewModel.login(onLoginSuccess)
+        }) {
             Text("Login")
         }
 
         TextButton(onClick = onGoToRegister) {
-            Text("No account? Register")
+            Text("Register")
         }
     }
 }

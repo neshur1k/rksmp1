@@ -2,6 +2,7 @@ package com.example.angatkinmirea.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.*
+import com.example.angatkinmirea.presentation.articles.ArticlesScreen
 import com.example.angatkinmirea.presentation.auth.LoginScreen
 import com.example.angatkinmirea.presentation.auth.RegisterScreen
 import com.example.angatkinmirea.presentation.home.HomeScreen
@@ -43,7 +44,11 @@ fun NavGraph() {
         }
 
         composable("home") {
-            HomeScreen()
+            HomeScreen(navController)
+        }
+
+        composable("articles") {
+            ArticlesScreen()
         }
     }
 }
